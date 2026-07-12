@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RW·EE — System Blueprint, Drawing No. RWEE-001</title>
+<title>R² — Multi-Agent Crypto Trading System · Public Research Blueprint</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -201,7 +201,15 @@
     text-transform:uppercase;line-height:0.98;letter-spacing:.005em;max-width:920px;
   }
   h1.cover-title em{font-style:normal;color:var(--cyan);}
+  h1.cover-title .soft-line{
+    display:block;font-size:0.34em;color:var(--ink-dim);margin-top:18px;letter-spacing:.02em;font-weight:600;
+  }
   .cover-sub{margin-top:26px;max-width:600px;font-size:16px;color:var(--ink-dim);}
+  .mission-strip{
+    margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);
+  }
+  .mission-strip .ms-dot{color:var(--ink-faint);font-size:8px;}
   .cover-cta{margin-top:38px;display:flex;gap:20px;flex-wrap:wrap;}
   .btn{
     font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
@@ -231,7 +239,7 @@
   .sheet-card{
     background:var(--blue-900);padding:26px 24px;display:flex;flex-direction:column;gap:14px;min-height:190px;
   }
-  .sheet-card .sc-icon{width:34px;height:34px;color:var(--cyan);}
+  .sheet-card .sc-icon{display:block;width:34px;height:34px;color:var(--cyan);}
   .sheet-card .sc-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;}
   .sheet-card .sc-no{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;}
   .sheet-card .sc-name{font-family:var(--display);font-weight:700;font-size:18px;text-transform:uppercase;}
@@ -415,17 +423,20 @@
   .table-scroll{overflow-x:auto;border:1px solid var(--line-strong);}
 
   /* =====================================================
-     FINAL TITLE BLOCK / FOOTER
+     SHEET 07 — PUBLICATION LOG (public research)
   ===================================================== */
+  .pub-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line-strong);perspective:1000px;}
+  .pub-card{padding:28px 22px;border-right:1px solid var(--line-strong);}
+  .pub-card:last-child{border-right:none;}
+  .pub-icon{display:block;width:30px;height:30px;color:var(--cyan);margin-bottom:16px;}
+  .pub-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;}
+  .pub-name{font-family:var(--display);font-weight:700;font-size:16.5px;text-transform:uppercase;margin-bottom:10px;}
+  .pub-desc{font-size:12.5px;color:var(--ink-dim);line-height:1.55;}
+  @media (max-width:900px){.pub-grid{grid-template-columns:1fr 1fr;} .pub-card:nth-child(2n){border-right:none;} .pub-card{border-bottom:1px solid var(--line-strong);}}
+  @media (max-width:560px){.pub-grid{grid-template-columns:1fr;}}
   footer{padding:100px 0 90px;}
   .closing{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3.2vw,2.3rem);text-transform:uppercase;max-width:760px;margin-bottom:56px;line-height:1.15;}
   .closing em{font-style:normal;color:var(--cyan);}
-  .titleblock{border:1px solid var(--line-strong);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;}
-  .tb-cell{padding:18px 20px;border-right:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);}
-  .tb-cell:last-child{border-right:none;}
-  .tb-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:6px;}
-  .tb-value{font-family:var(--body);font-size:13.5px;color:var(--ink);}
-  @media (max-width:760px){.titleblock{grid-template-columns:1fr 1fr;}}
   .footer-links{display:flex;gap:24px;flex-wrap:wrap;margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);}
   .footer-links a:hover{color:var(--cyan);}
 
@@ -448,12 +459,12 @@
 
 <div class="frame"></div>
 <div class="cross tl"></div><div class="cross tr"></div><div class="cross bl"></div><div class="cross br"></div>
-<div class="frame-label top">RESEARCH WING / EXECUTION ENGINE — DWG NO. RWEE-001 — REV A</div>
-<div class="frame-label sheet" id="sheetIndicator">SHEET 00 / 06</div>
+<div class="frame-label top">R² — RESEARCH WING / EXECUTION ENGINE — DWG NO. R2-001 — REV A</div>
+<div class="frame-label sheet" id="sheetIndicator">SHEET 00 / 07</div>
 
 <header>
   <div class="nav">
-    <div class="brand"><span class="badge">∴</span> <span>RW·EE BLUEPRINT</span><span class="crumb" id="crumb"> / <b>Cover</b></span></div>
+    <div class="brand"><span class="badge">R²</span> <span>R² BLUEPRINT</span><span class="crumb" id="crumb"> / <b>Cover</b></span></div>
     <button class="burger" id="burgerBtn" aria-label="Open sheet index"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -467,7 +478,8 @@
   <a class="si-item" href="#s4" data-sheet="4"><span class="si-no">04</span> Execution Engine</a>
   <a class="si-item" href="#s5" data-sheet="5"><span class="si-no">05</span> Feedback Loop</a>
   <a class="si-item" href="#s6" data-sheet="6"><span class="si-no">06</span> Guardrails</a>
-  <div class="sidebar-foot">DWG NO. RWEE-001<br>REV A · SCALE NTS<br>SHOWCASE BUILD</div>
+  <a class="si-item" href="#s7" data-sheet="7"><span class="si-no">07</span> Public Research</a>
+  <div class="sidebar-foot">DWG NO. R2-001<br>REV A · SCALE NTS<br>LIVE CAPITAL · PUBLIC BUILD</div>
 </aside>
 
 <div class="drawer" id="drawer">
@@ -479,6 +491,7 @@
   <a class="si-item" href="#s4" data-sheet="4"><span class="si-no">04</span> Execution Engine</a>
   <a class="si-item" href="#s5" data-sheet="5"><span class="si-no">05</span> Feedback Loop</a>
   <a class="si-item" href="#s6" data-sheet="6"><span class="si-no">06</span> Guardrails</a>
+  <a class="si-item" href="#s7" data-sheet="7"><span class="si-no">07</span> Public Research</a>
 </div>
 
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
@@ -498,16 +511,19 @@
   </div>
   <div class="wrap content-shift">
     <div class="dwg-meta">
-      <span>DWG NO. <b>RWEE-001</b></span>
+      <span>DWG NO. <b>R2-001</b></span>
       <span>SCALE <b>NTS</b></span>
       <span>REV <b>A</b></span>
-      <span>SHEET <b>00 OF 06</b></span>
+      <span>SHEET <b>00 OF 07</b></span>
     </div>
-    <h1 class="cover-title">Research Wing <br>&amp; <em>Execution Engine</em></h1>
-    <p class="cover-sub">A drawing set for an autonomous quant trading system — from raw market observation to a governed, risk-managed live position, and the automated teardown of any strategy that stops earning its keep.</p>
+    <h1 class="cover-title">R²<br><span class="soft-line">Research Wing &amp; Execution Engine</span></h1>
+    <p class="cover-sub">R² is a fleet of AI research and execution agents that hunts for statistical edges in crypto markets — then trades them with real capital on decentralized exchanges. Every hypothesis, backtest, and live result is documented and published: as research papers, and as a running public log.</p>
+    <div class="mission-strip">
+      <span>Real Capital</span><span class="ms-dot">◆</span><span>Decentralized Exchanges</span><span class="ms-dot">◆</span><span>Public Research</span>
+    </div>
     <div class="cover-cta">
-      <a href="#s1" class="btn">Open Sheet 01 →</a>
-      <a href="#s6" class="btn ghost">Jump to Guardrails</a>
+      <a href="#s1" class="btn">Open the Blueprint →</a>
+      <a href="#s7" class="btn ghost">View Public Research →</a>
     </div>
 
     <div class="revision-table" id="statTable">
@@ -517,7 +533,7 @@
       <div><b class="count" data-target="4">0</b>Execution Subsystems</div>
     </div>
 
-    <div class="index-heading"><span>Browse the drawing set</span><b>06 sheets total</b></div>
+    <div class="index-heading"><span>Browse the drawing set</span><b>07 sheets total</b></div>
     <div class="sheet-grid">
       <a class="sheet-card tilt" href="#s1">
         <span class="sc-icon"><svg viewBox="0 0 32 32"><line x1="2" y1="16" x2="30" y2="16"/><circle cx="8" cy="16" r="3.2"/><circle cx="16" cy="16" r="3.2"/><circle cx="24" cy="16" r="3.2"/></svg></span>
@@ -559,6 +575,13 @@
         <span class="sc-no">SHEET 06 / SYSTEM SCHEDULE</span>
         <span class="sc-name">Guardrails</span>
         <span class="sc-desc">Governance, resilience, security, and cost — every safeguard tagged.</span>
+        <span class="sc-go">View sheet →</span>
+      </a>
+      <a class="sheet-card tilt" href="#s7">
+        <span class="sc-icon"><svg viewBox="0 0 32 32"><path d="M6 26 L6 6 L20 6 L26 12 L26 26 Z"/><path d="M20 6 L20 12 L26 12"/><line x1="10" y1="16" x2="22" y2="16"/><line x1="10" y1="21" x2="18" y2="21"/></svg></span>
+        <span class="sc-no">SHEET 07 / PUBLICATION LOG</span>
+        <span class="sc-name">Public Research</span>
+        <span class="sc-desc">Every edge, trade, and result — published as papers and public posts.</span>
         <span class="sc-go">View sheet →</span>
       </a>
     </div>
@@ -644,7 +667,7 @@
       <div class="room tilt">
         <span class="room-tag">RM 01</span>
         <div class="room-name">Data &amp; Features</div>
-        <div class="room-role">Sources raw market and alternative data, engineers it into research-ready factors.</div>
+        <div class="room-role">Sources raw market, on-chain, and alternative data — order books, liquidity pools, mempool activity — and engineers it into research-ready factors.</div>
         <div>
           <span class="fixture">Market Data Agent</span>
           <span class="fixture">Alternative Data Agent</span>
@@ -654,7 +677,7 @@
       <div class="room tilt">
         <span class="room-tag">RM 02</span>
         <div class="room-name">Alpha Research</div>
-        <div class="room-role">Generates hypotheses from multiple angles, screens overlap, combines what survives.</div>
+        <div class="room-role">Generates hypotheses from multiple angles — market microstructure, on-chain behavior, cross-DEX arbitrage — screens overlap, combines what survives.</div>
         <div>
           <span class="fixture">Hypothesis Generation</span>
           <span class="fixture">Market Structure</span>
@@ -757,8 +780,8 @@
       <div class="instrument tilt">
         <div class="inst-bubble">OMS<br>01</div>
         <div class="inst-name">Order Management</div>
-        <div class="inst-desc">Routes and manages trade signals out to external exchanges over active APIs.</div>
-        <div class="inst-tags"><span>Binance</span><span>Coinbase</span><span>Alpaca</span><span>Interactive Brokers</span><span>REST/WS</span><span>FIX</span></div>
+        <div class="inst-desc">Routes and manages trade signals directly to decentralized exchanges — no custodian, no middleman.</div>
+        <div class="inst-tags"><span>Uniswap</span><span>dYdX</span><span>GMX</span><span>Hyperliquid</span><span>On-Chain RPC</span><span>Smart Contract Calls</span></div>
       </div>
       <div class="instrument tilt">
         <div class="inst-bubble">OLT<br>02</div>
@@ -769,8 +792,8 @@
       <div class="instrument tilt">
         <div class="inst-bubble">SSS<br>03</div>
         <div class="inst-name">State Sync System</div>
-        <div class="inst-desc">Flags mismatches between the modeled portfolio and the exchange's actual holdings, then issues corrections.</div>
-        <div class="inst-tags"><span>Theoretical Book</span><span>Actual Book</span></div>
+        <div class="inst-desc">Flags mismatches between the modeled portfolio and what's actually held on-chain, then issues corrections.</div>
+        <div class="inst-tags"><span>Theoretical Book</span><span>On-Chain Wallet</span></div>
       </div>
       <div class="instrument tilt">
         <div class="inst-bubble">AUD<br>04</div>
@@ -858,6 +881,7 @@
         <tbody>
           <tr><td>GOV-01</td><td>Strategy Governance</td><td>Strategy Registry</td><td>Single source of truth for what's live.</td></tr>
           <tr><td>GOV-02</td><td>Strategy Governance</td><td>Idea Backlog / Pipeline Board</td><td>Tracks what's proposed and what's been retired.</td></tr>
+          <tr><td>GOV-03</td><td>Strategy Governance</td><td>Publication Review</td><td>Every write-up is checked before it goes public.</td></tr>
           <tr><td>RES-01</td><td>Operational Resilience</td><td>Circuit Breaker (System Level)</td><td>Lets the machine stop itself.</td></tr>
           <tr><td>RES-02</td><td>Operational Resilience</td><td>Failover / Disaster Recovery</td><td>Keeps running if a part fails.</td></tr>
           <tr><td>SEC-01</td><td>Security</td><td>Access Control Agent</td><td>Gatekeeps who can act on the system.</td></tr>
@@ -870,21 +894,46 @@
   </div>
 </section>
 
+<!-- SHEET 07 — PUBLICATION LOG (PUBLIC RESEARCH) -->
+<section id="s7" data-sheet="7">
+  <div class="wrap">
+    <div class="sheet-header reveal">
+      <div><span class="sh-no">Sheet 07</span> / Publication Log</div>
+      <div>Scale NTS · Rev A</div>
+    </div>
+    <div class="sheet-title reveal">Public Research</div>
+    <p class="sheet-desc reveal">What happens in the Research Wing does not stay in the Research Wing. Every edge R² finds — and every trade it makes with real capital — becomes public information.</p>
+
+    <div class="pub-grid reveal">
+      <div class="pub-card tilt">
+        <span class="pub-icon"><svg viewBox="0 0 32 32"><path d="M6 27 L6 5 L20 5 L26 11 L26 27 Z"/><path d="M20 5 L20 11 L26 11"/><line x1="10" y1="15" x2="22" y2="15"/><line x1="10" y1="20" x2="18" y2="20"/></svg></span>
+        <div class="pub-name">Research Papers</div>
+        <div class="pub-desc">Formal write-ups of validated strategies — hypothesis, methodology, backtest results, and statistical significance.</div>
+      </div>
+      <div class="pub-card tilt">
+        <span class="pub-icon"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="1"/><line x1="4" y1="12" x2="28" y2="12"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <div class="pub-name">Public Trade Log</div>
+        <div class="pub-desc">Real-time posts documenting live trades — wins, losses, and what was learned from each one.</div>
+      </div>
+      <div class="pub-card tilt">
+        <span class="pub-icon"><svg viewBox="0 0 32 32"><polyline points="4,24 11,15 16,19 28,6"/><line x1="4" y1="27" x2="28" y2="27"/></svg></span>
+        <div class="pub-name">Live Performance Dashboard</div>
+        <div class="pub-desc">Public tracking of live-vs-backtest performance, updated as strategies actually run.</div>
+      </div>
+      <div class="pub-card tilt">
+        <span class="pub-icon"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24"/><line x1="4" y1="12" x2="28" y2="12"/><line x1="4" y1="20" x2="28" y2="20"/></svg></span>
+        <div class="pub-name">Open Alpha Archive</div>
+        <div class="pub-desc">A running archive of retired strategies and why they were retired — kept public even after decay.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    <div class="closing reveal">A system for turning a hunch into a position — <em>carefully.</em></div>
-    <div class="titleblock reveal">
-      <div class="tb-cell"><span class="tb-label">Project</span><span class="tb-value">Research Wing &amp; Execution Engine</span></div>
-      <div class="tb-cell"><span class="tb-label">Drawing No.</span><span class="tb-value">RWEE-001</span></div>
-      <div class="tb-cell"><span class="tb-label">Scale</span><span class="tb-value">NTS</span></div>
-      <div class="tb-cell"><span class="tb-label">Revision</span><span class="tb-value">A</span></div>
-      <div class="tb-cell"><span class="tb-label">Drawn By</span><span class="tb-value">Research Systems Team</span></div>
-      <div class="tb-cell"><span class="tb-label">Checked By</span><span class="tb-value">Human Operator</span></div>
-      <div class="tb-cell"><span class="tb-label">Sheet</span><span class="tb-value">00 of 06</span></div>
-      <div class="tb-cell"><span class="tb-label">Status</span><span class="tb-value">Showcase Build</span></div>
-    </div>
+    <div class="closing reveal">Real capital. Real trades. <em>Published in the open.</em></div>
     <div class="footer-links">
-      <a href="#s0">Cover</a><a href="#s1">Lifecycle</a><a href="#s2">Research Wing</a><a href="#s3">Load Hierarchy</a><a href="#s4">Execution Engine</a><a href="#s5">Feedback Loop</a><a href="#s6">Guardrails</a>
+      <a href="#s0">Cover</a><a href="#s1">Lifecycle</a><a href="#s2">Research Wing</a><a href="#s3">Load Hierarchy</a><a href="#s4">Execution Engine</a><a href="#s5">Feedback Loop</a><a href="#s6">Guardrails</a><a href="#s7">Public Research</a>
     </div>
   </div>
 </footer>
@@ -899,7 +948,7 @@
   revealEls.forEach(el=>io.observe(el));
 
   // ---- active sheet tracking (sidebar, drawer, indicator, title, breadcrumb) ----
-  const sheetNames = {0:'Cover',1:'Lifecycle',2:'Research Wing',3:'Load Hierarchy',4:'Execution Engine',5:'Feedback Loop',6:'Guardrails'};
+  const sheetNames = {0:'Cover',1:'Lifecycle',2:'Research Wing',3:'Load Hierarchy',4:'Execution Engine',5:'Feedback Loop',6:'Guardrails',7:'Public Research'};
   const sheetIndicator = document.getElementById('sheetIndicator');
   const crumb = document.getElementById('crumb');
   const sections = document.querySelectorAll('section[data-sheet]');
@@ -908,9 +957,9 @@
     entries.forEach(e=>{
       if(e.isIntersecting){
         const n = e.target.dataset.sheet;
-        sheetIndicator.textContent = 'SHEET ' + n.padStart(2,'0') + ' / 06';
+        sheetIndicator.textContent = 'SHEET ' + n.padStart(2,'0') + ' / 07';
         crumb.innerHTML = ' / <b>' + sheetNames[n] + '</b>';
-        document.title = 'Sheet ' + n.padStart(2,'0') + ' — ' + sheetNames[n] + ' · RW·EE Blueprint';
+        document.title = 'Sheet ' + n.padStart(2,'0') + ' — ' + sheetNames[n] + ' · R² Blueprint';
         navItems.forEach(a=>a.classList.toggle('active', a.dataset.sheet===n));
       }
     });
